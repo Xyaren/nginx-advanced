@@ -52,3 +52,16 @@ sleep 3 # bouncer UPDATE_FREQUENCY=1s
 end_group
 echo "==> Run hurl tests"
 hurl --test suites/
+
+group "Check nginx error log"
+# fail on unexpected warnings/errors, e.g. lua failures that don't change the http response
+unexpected=$(docker compose logs --no-color --no-log-prefix nginx \
+  | grep -E '\[(warn|error|crit|alert|emerg)\]' \
+  | grep -vEf <(grep -vE '^(#|$)' expected-nginx-errors.txt) || true)
+if [[ -n "$unexpected" ]]; then
+  [[ "$GITHUB_ACTIONS" == "true" ]] && echo "::error::Unexpected entries in nginx error log"
+  echo "Unexpected entries in nginx error log:"
+  echo "$unexpected"
+  exit 1
+fi
+echo "nginx error log clean"
