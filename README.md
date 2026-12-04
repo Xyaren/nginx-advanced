@@ -79,7 +79,14 @@ winget install --id=Orange-OpenSource.Hurl -e
 bash test/run-tests.sh
 ```
 
-The test suite starts the container using `test/compose.yml` with `test/nginx.conf` mounted, runs the Hurl suite, and stops the container on finish or failure.
+The test suite starts the stack from `test/compose.yml`, runs the Hurl suite, and stops the stack on finish or failure.
+After the Hurl run it fails on any unexpected `[warn]`/`[error]`/`[crit]`/`[alert]`/`[emerg]` line in the nginx error log. Expected lines (the CrowdSec bouncer logs normal events at error/alert level) are listed as regexes in `test/expected-nginx-errors.txt`.
+
+The stack contains the nginx image under test and an offline CrowdSec instance (LAPI + AppSec). The CrowdSec tests check that:
+- AppSec blocks requests in-band (`crowdsecurity/appsec-generic-test`, `crowdsecurity/vpatch-env-access`)
+- LAPI decisions (`cscli decisions add`) are enforced by the bouncer in stream mode
+
+CrowdSec is attached to an `internal` Docker network only, so it has no internet access: no Central API, console, hub or version checks. The AppSec rules it needs are vendored in `test/crowdsec/appsec-rules/`.
 
 ## Dependency Updates
 

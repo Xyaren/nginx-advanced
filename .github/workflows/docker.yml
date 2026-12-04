@@ -37,6 +37,11 @@ jobs:
           sudo apt update
           sudo add-apt-repository -y ppa:lepapareil/hurl
           sudo apt install -y hurl
+
+      # pull external images (crowdsec) up front; the nginx image is built above
+      - name: Pull test images
+        run: docker compose -f test/compose.yml pull --ignore-buildable
+
       - name: Test
         run: bash test/run-tests.sh --no-build
 

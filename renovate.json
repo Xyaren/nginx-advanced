@@ -21,12 +21,12 @@
       "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d+)$"
     },
     {
-      "description": "OpenResty tags like v0.10.32rc3; stable releases are preferred, rc is only followed while no stable exists",
+      "description": "OpenResty stable tags only (vX.Y.Z); rc tags are ignored",
       "matchDepNames": [
         "openresty/lua-nginx-module",
         "openresty/lua-resty-core"
       ],
-      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?<prerelease>rc\\d+)?$",
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
       "groupName": "openresty lua-nginx-module + lua-resty-core"
     },
     {
@@ -46,7 +46,8 @@
     {
       "matchDepNames": [
         "crowdsecurity/cs-nginx-bouncer",
-        "crowdsecurity/lua-cs-bouncer"
+        "crowdsecurity/lua-cs-bouncer",
+        "crowdsecurity/crowdsec"
       ],
       "groupName": "crowdsec"
     }

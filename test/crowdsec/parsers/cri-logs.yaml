@@ -1,0 +1,9 @@
+# No-op local stub. The crowdsec image entrypoint always installs crowdsecurity/cri-logs
+# from the hub, which fails offline. Local items are skipped by the entrypoint.
+# Not needed for AppSec testing (no log acquisition).
+name: crowdsecurity/cri-logs
+filter: "false"
+onsuccess: next_stage
+statics:
+  - meta: noop_stub
+    value: "true"

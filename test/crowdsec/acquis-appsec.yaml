@@ -1,0 +1,5 @@
+source: appsec
+appsec_config: test/appsec
+labels:
+  type: appsec
+listen_addr: 0.0.0.0:7422

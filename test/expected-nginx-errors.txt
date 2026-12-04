@@ -1,0 +1,10 @@
+# Extended regexes (one per line) for nginx error log lines that are expected.
+# run-tests.sh fails on any [warn]/[error]/[crit]/[alert]/[emerg] line not matched here.
+# The crowdsec bouncer logs normal events at error/alert level.
+\[Crowdsec\] Initialisation done
+init\(\): APPSEC is enabled on 'crowdsec:7422'
+init\(\): error loading captcha plugin: no recaptcha site key provided
+BAN_TEMPLATE_PATH and REDIRECT_LOCATION variable are empty, will return HTTP 403
+# denies caused by the crowdsec test suite
+\[Crowdsec\] denied '203\.0\.113\.7' with 'ban' \(by bouncer\)
+\[Crowdsec\] denied '198\.51\.100\.10' with 'ban' \(by appsec\)
