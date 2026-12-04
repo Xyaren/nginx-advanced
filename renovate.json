@@ -37,9 +37,8 @@
         "/^Dockerfile$/"
       ],
       "matchStrings": [
-        "install (?<depName>[a-z][a-z0-9-]+) (?<currentValue>[\\d.]+)"
+        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\s+RUN [^\\n]*? install [^\\s]+ (?<currentValue>[\\d.]+)"
       ],
-      "datasourceTemplate": "luarocks",
       "versioningTemplate": "semver-coerced"
     }
   ]
