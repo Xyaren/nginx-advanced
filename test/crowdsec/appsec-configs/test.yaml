@@ -1,0 +1,7 @@
+# Local appsec config for the test stack.
+# Unlike crowdsecurity/appsec-default, appsec-generic-test is in-band here, so it blocks (403).
+name: test/appsec
+default_remediation: ban
+inband_rules:
+  - crowdsecurity/appsec-generic-test
+  - crowdsecurity/vpatch-env-access
