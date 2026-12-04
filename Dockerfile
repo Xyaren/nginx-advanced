@@ -54,7 +54,7 @@ RUN git submodule update --init --recursive
 # for lua
 
 WORKDIR /usr/src/luajit2
-RUN git-clone.sh https://github.com/openresty/luajit2.git --ref v2.1-agentzh
+RUN git-clone.sh https://github.com/openresty/luajit2.git --ref v2.1-20261117
 RUN make -j"$(nproc)" && \
     make install PREFIX=/usr/src/luajit2/_output
 
@@ -67,7 +67,7 @@ RUN git-clone.sh https://github.com/openresty/ngx_devel_kit.git --ref v0.3.6
 
 #for lua
 WORKDIR /usr/src/lua-nginx-module
-RUN git-clone.sh https://github.com/openresty/lua-nginx-module.git --ref v0.10.32rc3
+RUN git-clone.sh https://github.com/openresty/lua-nginx-module.git --ref v0.10.32
 
 WORKDIR /usr/src/nginx-${NGINX_VERSION}
 RUN ls -ahl /usr/src
@@ -87,7 +87,7 @@ RUN NGINX_ARGS=$(nginx -V 2>&1 | sed -n -e 's/^.*arguments: //p') \
 
 # lua modules
 WORKDIR /usr/src/lua-resty-core
-RUN git-clone.sh https://github.com/openresty/lua-resty-core.git --ref v0.1.35rc1
+RUN git-clone.sh https://github.com/openresty/lua-resty-core.git --ref v0.1.35
 RUN make install LUA_LIB_DIR=/usr/src/lua/share/lua/5.1
 
 WORKDIR /usr/src/lua-resty-lrucache
