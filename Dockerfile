@@ -67,7 +67,7 @@ RUN git-clone.sh https://github.com/openresty/ngx_devel_kit.git --ref v0.3.6
 
 #for lua
 WORKDIR /usr/src/lua-nginx-module
-RUN git-clone.sh https://github.com/openresty/lua-nginx-module.git --ref v0.10.29
+RUN git-clone.sh https://github.com/openresty/lua-nginx-module.git --ref v0.10.31
 
 WORKDIR /usr/src/nginx-${NGINX_VERSION}
 RUN ls -ahl /usr/src
