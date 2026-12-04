@@ -85,5 +85,4 @@ The test suite starts the container using `test/compose.yml` with `test/nginx.co
 
 Dependencies are managed by [Renovate](https://docs.renovatebot.com). It tracks:
 - The `nginx` base image version via `ARG NGINX_VERSION`
-- All pinned git module tags via `--ref <tag>` (includes lua-resty-string)
-- The `ngx_brotli` commit SHA via `--commit <sha>`
+- All pinned git module tags via `--ref <tag>`

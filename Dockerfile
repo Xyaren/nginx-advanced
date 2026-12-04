@@ -48,13 +48,13 @@ RUN git-clone.sh https://github.com/openresty/headers-more-nginx-module.git --re
 
 #TODO: deprecated
 WORKDIR /usr/src/ngx_brotli
-RUN git-clone.sh https://github.com/HanadaLee/ngx_http_brotli_module.git --commit 0c6727ab0331c8cd6dffe2d54710d7c7675def6f
+RUN git-clone.sh https://github.com/HanadaLee/ngx_http_brotli_module.git --ref 1.1.0
 RUN git submodule update --init --recursive
 
 # for lua
 
 WORKDIR /usr/src/luajit2
-RUN git-clone.sh https://github.com/openresty/luajit2.git --ref v2.1-agentzh
+RUN git-clone.sh https://github.com/openresty/luajit2.git --ref v2.1-20261117
 RUN make -j"$(nproc)" && \
     make install PREFIX=/usr/src/luajit2/_output
 
@@ -103,11 +103,11 @@ RUN git-clone.sh https://github.com/crowdsecurity/lua-cs-bouncer.git --ref v1.0.
 RUN cp -r lib/* /usr/src/lua/share/lua/5.1/
 
 WORKDIR /usr/src
-# renovate: datasource=github-tags depName=mpx/lua-cjson
+# renovate: datasource=custom.luarocks depName=openresty/lua-cjson
 RUN luarocks --lua-version=5.1 --lua-dir=/usr/src/luajit2/_output --tree=/usr/src/lua install lua-cjson 2.1.0.10
-# renovate: datasource=github-tags depName=ledgetech/lua-resty-http
+# renovate: datasource=custom.luarocks depName=pintsized/lua-resty-http
 RUN luarocks --lua-version=5.1 --lua-dir=/usr/src/luajit2/_output --tree=/usr/src/lua install lua-resty-http 0.18.0
-# renovate: datasource=github-tags depName=fffonion/lua-resty-openssl
+# renovate: datasource=custom.luarocks depName=fffonion/lua-resty-openssl
 RUN luarocks --lua-version=5.1 --lua-dir=/usr/src/luajit2/_output --tree=/usr/src/lua install lua-resty-openssl 1.10.0
 
 WORKDIR /usr/src/cs-nginx-bouncer

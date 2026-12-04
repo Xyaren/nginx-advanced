@@ -1,25 +1,71 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended"
+  ],
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
   "packageRules": [
     {
-      "matchDepNames": ["crowdsecurity/cs-nginx-bouncer", "crowdsecurity/lua-cs-bouncer"],
+      "description": "Plain x.y.z nginx tags only (no -alpine, -perl, ... variants)",
+      "matchDepNames": [
+        "nginx"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "luajit2 uses date based tags: v2.1-YYYYMMDD",
+      "matchDepNames": [
+        "openresty/luajit2"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d+)$"
+    },
+    {
+      "description": "OpenResty tags like v0.10.32rc3; stable releases are preferred, rc is only followed while no stable exists",
+      "matchDepNames": [
+        "openresty/lua-nginx-module",
+        "openresty/lua-resty-core"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?<prerelease>rc\\d+)?$",
+      "groupName": "openresty lua-nginx-module + lua-resty-core"
+    },
+    {
+      "description": "luarocks module page links look like /modules/<user>/<rock>/<version>-<revision>",
+      "matchDatasources": [
+        "custom.luarocks"
+      ],
+      "extractVersion": "^/modules/[^/]+/[^/]+/(?<version>\\d[^/]*?)-\\d+$"
+    },
+    {
+      "description": "lua-cjson uses 4 part versions (2.1.0.10)",
+      "matchDepNames": [
+        "openresty/lua-cjson"
+      ],
+      "versioning": "loose"
+    },
+    {
+      "matchDepNames": [
+        "crowdsecurity/cs-nginx-bouncer",
+        "crowdsecurity/lua-cs-bouncer"
+      ],
       "groupName": "crowdsec"
     }
   ],
   "customManagers": [
     {
+      "description": "git-clone.sh <repo> --ref <tag>",
       "customType": "regex",
       "managerFilePatterns": [
         "/^Dockerfile$/"
       ],
       "matchStrings": [
-        "git-clone\\.sh https://github\\.com/(?<depName>[^/]+/[^.]+)\\.git --ref (?<currentValue>[^\\s]+)"
+        "git-clone\\.sh https://github\\.com/(?<depName>[^/\\s]+/[^\\s]+?)(?:\\.git)? --ref (?<currentValue>[^\\s]+)"
       ],
       "datasourceTemplate": "github-tags",
       "versioningTemplate": "semver-coerced"
     },
     {
+      "description": "ARG NGINX_VERSION (used for base image and source tarball)",
       "customType": "regex",
       "managerFilePatterns": [
         "/^Dockerfile$/"
@@ -32,6 +78,7 @@
       "versioningTemplate": "semver-coerced"
     },
     {
+      "description": "luarocks installs annotated with # renovate: datasource=custom.luarocks depName=<user>/<rock>",
       "customType": "regex",
       "managerFilePatterns": [
         "/^Dockerfile$/"
@@ -41,5 +88,11 @@
       ],
       "versioningTemplate": "semver-coerced"
     }
-  ]
+  ],
+  "customDatasources": {
+    "luarocks": {
+      "defaultRegistryUrlTemplate": "https://luarocks.org/modules/{{packageName}}",
+      "format": "html"
+    }
+  }
 }
