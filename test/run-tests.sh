@@ -22,13 +22,31 @@ end_group() {
   fi
 }
 
+# nginx [warn]..[emerg] log lines not listed in expected-nginx-errors.txt
+unexpected_nginx_errors() {
+  docker compose logs --no-color --no-log-prefix nginx 2>/dev/null \
+    | grep -E '\[(warn|error|crit|alert|emerg)\]' \
+    | grep -vEf <(grep -vE '^(#|$)' expected-nginx-errors.txt) || true
+}
+
 cleanup() {
   local status=$?
   end_group
   if [[ $status -ne 0 ]]; then
-    [[ "$GITHUB_ACTIONS" == "true" ]] && echo "::error::Tests failed (exit $status), container logs below"
-    group "Container logs"
-    docker compose logs --no-color nginx crowdsec | tail -n 80
+    echo "Tests failed (exit $status)"
+    if [[ "$GITHUB_ACTIONS" == "true" ]]; then
+      echo "::error::Tests failed (exit $status), see logs below"
+      # surface the nginx errors (e.g. startup failures) in the job summary
+      unexpected_nginx_errors | head -n 5 | while IFS= read -r line; do
+        echo "::error title=nginx::$line"
+      done
+    fi
+    # separate groups: crowdsec is verbose and would hide the nginx log
+    group "nginx status + log"
+    docker compose ps -a nginx
+    docker compose logs --no-color --no-log-prefix nginx
+    group "crowdsec log (last 100 lines)"
+    docker compose logs --no-color --no-log-prefix --tail 100 crowdsec
   fi
   group "Stop stack"
   docker compose down
@@ -55,9 +73,7 @@ hurl --test suites/
 
 group "Check nginx error log"
 # fail on unexpected warnings/errors, e.g. lua failures that don't change the http response
-unexpected=$(docker compose logs --no-color --no-log-prefix nginx \
-  | grep -E '\[(warn|error|crit|alert|emerg)\]' \
-  | grep -vEf <(grep -vE '^(#|$)' expected-nginx-errors.txt) || true)
+unexpected=$(unexpected_nginx_errors)
 if [[ -n "$unexpected" ]]; then
   [[ "$GITHUB_ACTIONS" == "true" ]] && echo "::error::Unexpected entries in nginx error log"
   echo "Unexpected entries in nginx error log:"
