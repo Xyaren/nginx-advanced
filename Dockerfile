@@ -1,5 +1,5 @@
 ## syntax=docker/dockerfile:1
-ARG NGINX_VERSION=1.31.10
+ARG NGINX_VERSION=1.31.11
 FROM nginx:${NGINX_VERSION} AS build
 #FROM ghcr.io/nginx/nginx-unprivileged:${NGINX_VERSION} as build
 
