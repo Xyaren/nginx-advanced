@@ -108,7 +108,7 @@ RUN luarocks --lua-version=5.1 --lua-dir=/usr/src/luajit2/_output --tree=/usr/sr
 # renovate: datasource=custom.luarocks depName=pintsized/lua-resty-http
 RUN luarocks --lua-version=5.1 --lua-dir=/usr/src/luajit2/_output --tree=/usr/src/lua install lua-resty-http 0.18.0
 # renovate: datasource=custom.luarocks depName=fffonion/lua-resty-openssl
-RUN luarocks --lua-version=5.1 --lua-dir=/usr/src/luajit2/_output --tree=/usr/src/lua install lua-resty-openssl 1.10.0
+RUN luarocks --lua-version=5.1 --lua-dir=/usr/src/luajit2/_output --tree=/usr/src/lua install lua-resty-openssl 1.10.1
 
 WORKDIR /usr/src/cs-nginx-bouncer
 RUN git-clone.sh https://github.com/crowdsecurity/cs-nginx-bouncer.git --ref v1.2.6
