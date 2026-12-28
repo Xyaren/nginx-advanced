@@ -21,12 +21,12 @@
       "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)-(?<patch>\\d+)$"
     },
     {
-      "description": "OpenResty stable tags only (vX.Y.Z); rc tags are ignored",
+      "description": "OpenResty tags including release candidates (vX.Y.Z and vX.Y.ZrcN)",
       "matchDepNames": [
         "openresty/lua-nginx-module",
         "openresty/lua-resty-core"
       ],
-      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?<prerelease>[rR][cC]\\d+)?$",
       "groupName": "openresty lua-nginx-module + lua-resty-core"
     },
     {
