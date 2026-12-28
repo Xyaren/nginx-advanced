@@ -48,7 +48,7 @@ RUN git-clone.sh https://github.com/openresty/headers-more-nginx-module.git --re
 
 #TODO: deprecated
 WORKDIR /usr/src/ngx_brotli
-RUN git-clone.sh https://github.com/HanadaLee/ngx_http_brotli_module.git --ref 1.1.0
+RUN git-clone.sh https://github.com/HanadaLee/ngx_http_brotli_module.git --ref 1.1.1
 RUN git submodule update --init --recursive
 
 # for lua
