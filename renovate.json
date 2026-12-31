@@ -27,6 +27,7 @@
         "openresty/lua-resty-core"
       ],
       "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?<prerelease>[rR][cC]\\d+)?$",
+      "ignoreUnstable": false,
       "groupName": "openresty lua-nginx-module + lua-resty-core"
     },
     {
